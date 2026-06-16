@@ -1,0 +1,495 @@
+/* ============================================================
+   VERT APPÉTIT — Feuille de style principale
+   Direction artistique : éditorial, organique, teintes vertes
+   ============================================================ */
+
+/* ---------- Variables ---------- */
+:root {
+  /* Palette verte naturelle */
+  --foret:        #16341f;   /* vert forêt profond */
+  --foret-clair:  #234d2f;
+  --sauge:        #8ba27c;   /* vert sauge doux */
+  --olive:        #5f7138;   /* olive */
+  --olive-vif:    #7a9140;
+  --menthe:       #cfe0c4;   /* vert tendre clair */
+  --creme:        #f5f2e8;   /* fond crème chaud */
+  --creme-fonce:  #ebe6d6;
+  --terre:        #c9772f;   /* touche chaude (accent gourmand), usage rare */
+  --encre:        #14241a;   /* texte principal */
+  --encre-doux:   #41513f;
+
+  /* Typo */
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans:  "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Échelle d'espacement */
+  --sp-1: 0.5rem;
+  --sp-2: 1rem;
+  --sp-3: 1.5rem;
+  --sp-4: 2.5rem;
+  --sp-5: 4rem;
+  --sp-6: 6.5rem;
+  --sp-7: 10rem;
+
+  --rayon: 4px;
+  --maxw: 1240px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--sans);
+  background: var(--creme);
+  color: var(--encre);
+  line-height: 1.6;
+  font-size: 1.0625rem;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* Grain photo léger sur tout le site */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+/* ---------- Typo ---------- */
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; line-height: 1.04; letter-spacing: -0.01em; }
+.serif { font-family: var(--serif); }
+.italique { font-style: italic; }
+
+.surtitre {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+/* ---------- Layout utilitaires ---------- */
+.wrap { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--sp-3); }
+.section { padding-block: var(--sp-6); }
+
+/* ============================================================
+   INTRO / ANIMATION D'OUVERTURE
+   ============================================================ */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: var(--foret);
+  overflow: hidden;
+}
+#intro .intro-mark {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  color: var(--creme);
+}
+#intro .intro-mark .mark-sur {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--sauge);
+  opacity: 0;
+  transform: translateY(10px);
+  animation: introFade 0.8s var(--ease) 0.3s forwards;
+}
+#intro .intro-mark .mark-nom {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 9vw, 6rem);
+  font-style: italic;
+  margin-top: 0.4rem;
+  overflow: hidden;
+}
+#intro .intro-mark .mark-nom span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: introUp 1s var(--ease) forwards;
+}
+#intro .intro-leaf {
+  position: absolute;
+  z-index: 1;
+  stroke: var(--sauge);
+  fill: none;
+  opacity: 0;
+  animation: introLeaf 1.1s var(--ease) 0.5s forwards;
+}
+
+/* Trait qui se trace sous le nom */
+#intro .intro-trait {
+  position: relative;
+  z-index: 5;
+  width: 0;
+  height: 2px;
+  margin: 1.2rem auto 0;
+  background: var(--olive-vif);
+  animation: introTrait 0.9s var(--ease) 0.9s forwards;
+}
+
+/* L'écran d'intro se soulève d'un bloc pour révéler le site */
+body.intro-done #intro {
+  transform: translateY(-100%);
+  transition: transform 1.05s var(--ease);
+  pointer-events: none;
+}
+body.intro-done #intro .intro-mark {
+  opacity: 0;
+  transform: translateY(-24px);
+  transition: opacity 0.5s ease, transform 0.6s var(--ease);
+}
+
+@keyframes introUp    { to { transform: translateY(0); } }
+@keyframes introFade  { to { opacity: 1; transform: translateY(0); } }
+@keyframes introLeaf  { to { opacity: 0.55; } }
+@keyframes introTrait { to { width: 120px; } }
+
+/* ============================================================
+   EN-TÊTE / NAV
+   ============================================================ */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-2) var(--sp-3);
+  transition: background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+  mix-blend-mode: normal;
+}
+.site-header.compact {
+  background: rgba(245, 242, 232, 0.92);
+  backdrop-filter: blur(8px);
+  padding: 0.6rem var(--sp-3);
+  box-shadow: 0 1px 0 rgba(20,36,26,0.08);
+}
+.logo { font-family: var(--serif); font-style: italic; font-size: 1.5rem; font-weight: 600; color: var(--foret); }
+.logo .pousse { color: var(--olive-vif); }
+.nav { display: flex; gap: var(--sp-3); align-items: center; }
+.nav a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--encre-doux);
+  position: relative;
+  padding-block: 4px;
+}
+.nav a::after {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 1.5px; width: 0;
+  background: var(--olive-vif); transition: width 0.35s var(--ease);
+}
+.nav a:hover::after { width: 100%; }
+.nav .btn-nav {
+  background: var(--foret); color: var(--creme);
+  padding: 0.5rem 1.1rem; border-radius: 100px; font-weight: 600;
+}
+.nav .btn-nav::after { display: none; }
+.nav .btn-nav:hover { background: var(--foret-clair); }
+.burger { display: none; }
+
+/* ============================================================
+   HÉRO
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 6rem;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 80% 10%, var(--menthe) 0%, transparent 45%),
+    radial-gradient(100% 80% at 0% 90%, #dfe7d0 0%, transparent 50%),
+    var(--creme);
+}
+.hero-grid {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--sp-3);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: var(--sp-4);
+  align-items: center;
+}
+.hero-text { position: relative; z-index: 5; }
+.hero-text .surtitre { margin-bottom: var(--sp-2); }
+.hero h1 {
+  font-size: clamp(3rem, 7.5vw, 6.2rem);
+  color: var(--foret);
+  margin-bottom: var(--sp-3);
+}
+.hero h1 .ligne { display: block; overflow: hidden; }
+.hero h1 .ligne > span { display: inline-block; will-change: transform; }
+.hero h1 em { font-style: italic; color: var(--olive-vif); }
+.hero-lead {
+  max-width: 30rem;
+  font-size: 1.15rem;
+  color: var(--encre-doux);
+  margin-bottom: var(--sp-3);
+}
+.hero-cta { display: flex; gap: var(--sp-2); flex-wrap: wrap; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  font-weight: 600; font-size: 0.95rem;
+  padding: 0.85rem 1.6rem; border-radius: 100px;
+  transition: transform 0.25s var(--ease), background 0.25s ease, color 0.25s ease;
+}
+.btn-plein { background: var(--foret); color: var(--creme); }
+.btn-plein:hover { background: var(--olive); transform: translateY(-2px); }
+.btn-ligne { color: var(--foret); }
+.btn-ligne .fleche { transition: transform 0.3s var(--ease); }
+.btn-ligne:hover .fleche { transform: translateX(5px); }
+
+/* Visuel héro : plante dessinée + cercle */
+.hero-visuel { position: relative; z-index: 3; aspect-ratio: 1; }
+.hero-disc {
+  position: absolute; inset: 8%;
+  border-radius: 50%;
+  background: linear-gradient(160deg, var(--foret) 0%, var(--olive) 100%);
+  box-shadow: 0 40px 80px -30px rgba(22,52,31,0.55);
+}
+.hero-plante { position: absolute; inset: 0; z-index: 4; }
+.hero-plante path, .hero-plante line { stroke-linecap: round; }
+
+/* Feuilles flottantes parallaxe */
+.feuille { position: absolute; z-index: 2; pointer-events: none; opacity: 0.9; will-change: transform; }
+.feuille svg { display: block; }
+.f1 { top: 12%; left: 6%;  width: 90px; }
+.f2 { top: 68%; left: 14%; width: 60px; }
+.f3 { top: 22%; right: 8%; width: 70px; }
+.f4 { bottom: 12%; right: 18%; width: 110px; }
+.f5 { top: 50%; left: 46%; width: 48px; opacity: 0.6; }
+
+@keyframes flotte {
+  0%,100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50%     { transform: translateY(-18px) rotate(calc(var(--r, 0deg) + 6deg)); }
+}
+
+.scroll-hint {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--encre-doux); display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  z-index: 5;
+}
+.scroll-hint .trait { width: 1px; height: 38px; background: var(--olive); animation: scrollPulse 1.8s ease-in-out infinite; transform-origin: top; }
+@keyframes scrollPulse { 0%,100% { transform: scaleY(0.3); opacity: 0.4; } 50% { transform: scaleY(1); opacity: 1; } }
+
+/* ============================================================
+   BANDEAU MARQUEE
+   ============================================================ */
+.marquee {
+  background: var(--foret);
+  color: var(--menthe);
+  padding-block: 0.9rem;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-track { display: inline-flex; gap: 2.5rem; animation: defile 28s linear infinite; }
+.marquee span { font-family: var(--serif); font-style: italic; font-size: 1.3rem; }
+.marquee .point { color: var(--olive-vif); }
+@keyframes defile { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ============================================================
+   SECTION TITRES
+   ============================================================ */
+.section-tete { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-4); flex-wrap: wrap; }
+.section-tete h2 { font-size: clamp(2rem, 4.5vw, 3.4rem); color: var(--foret); max-width: 16ch; }
+.section-tete p { max-width: 30ch; color: var(--encre-doux); }
+
+/* ============================================================
+   RECETTES À LA UNE (mise en page éditoriale asymétrique)
+   ============================================================ */
+.unes { display: grid; gap: var(--sp-4); }
+.une {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
+  align-items: center;
+  padding-block: var(--sp-2);
+}
+.une:nth-child(even) .une-media { order: 2; }
+.une-media {
+  position: relative;
+  aspect-ratio: 4/3.2;
+  border-radius: var(--rayon);
+  overflow: hidden;
+  background: var(--creme-fonce);
+}
+.une-media .illu { position: absolute; inset: 0; }
+.une-num {
+  position: absolute; top: 1rem; left: 1.2rem; z-index: 2;
+  font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: var(--creme);
+  mix-blend-mode: difference;
+}
+.une-cat {
+  display: inline-block; margin-bottom: 0.8rem;
+  font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--olive); font-weight: 700;
+}
+.une h3 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); color: var(--foret); margin-bottom: var(--sp-2); }
+.une p { color: var(--encre-doux); margin-bottom: var(--sp-2); max-width: 42ch; }
+.une-meta { display: flex; gap: var(--sp-3); margin-bottom: var(--sp-3); flex-wrap: wrap; }
+.une-meta li { font-size: 0.85rem; color: var(--encre-doux); display: flex; align-items: center; gap: 0.4rem; }
+.une-meta b { font-family: var(--serif); font-size: 1.05rem; color: var(--foret); }
+
+/* ============================================================
+   CATÉGORIES
+   ============================================================ */
+.cats-section { background: var(--foret); color: var(--creme); }
+.cats-section .surtitre { color: var(--sauge); }
+.cats-section h2 { color: var(--creme); }
+.cats-section .section-tete p { color: var(--menthe); }
+.cats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--rayon);
+  overflow: hidden;
+}
+.cat {
+  background: var(--foret);
+  padding: var(--sp-4) var(--sp-3);
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: background 0.4s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+.cat:hover { background: var(--foret-clair); }
+.cat .cat-ico { width: 46px; height: 46px; color: var(--olive-vif); transition: transform 0.5s var(--ease); }
+.cat:hover .cat-ico { transform: rotate(-8deg) scale(1.1); }
+.cat h3 { font-size: 1.6rem; color: var(--creme); }
+.cat .cat-nb { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sauge); }
+.cat .cat-fleche { position: absolute; right: 1.4rem; bottom: 1.4rem; opacity: 0; transform: translateX(-8px); transition: all 0.4s var(--ease); color: var(--menthe); }
+.cat:hover .cat-fleche { opacity: 1; transform: translateX(0); }
+
+/* ============================================================
+   MANIFESTE / VALEURS
+   ============================================================ */
+.manifeste { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: var(--sp-5); align-items: center; }
+.manifeste-txt h2 { font-size: clamp(2rem, 4vw, 3rem); color: var(--foret); margin-bottom: var(--sp-3); }
+.manifeste-txt p { color: var(--encre-doux); margin-bottom: var(--sp-2); }
+.valeurs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+.valeur { border-top: 1.5px solid var(--sauge); padding-top: var(--sp-2); }
+.valeur .v-num { font-family: var(--serif); font-style: italic; color: var(--olive); font-size: 1.1rem; }
+.valeur h4 { font-family: var(--sans); font-weight: 700; font-size: 1.05rem; margin-block: 0.4rem 0.3rem; color: var(--foret); }
+.valeur p { font-size: 0.92rem; color: var(--encre-doux); }
+
+/* ============================================================
+   NEWSLETTER
+   ============================================================ */
+.news { text-align: center; }
+.news .news-inner { background: var(--menthe); border-radius: 8px; padding: var(--sp-5) var(--sp-3); position: relative; overflow: hidden; }
+.news h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); color: var(--foret); margin-bottom: var(--sp-2); }
+.news p { color: var(--foret-clair); margin-bottom: var(--sp-3); }
+.news form { display: flex; gap: 0.6rem; max-width: 440px; margin-inline: auto; flex-wrap: wrap; justify-content: center; }
+.news input {
+  flex: 1; min-width: 220px; padding: 0.85rem 1.1rem;
+  border: 1.5px solid var(--foret); border-radius: 100px; background: var(--creme);
+  font-family: var(--sans); font-size: 0.95rem; color: var(--encre);
+}
+.news input:focus { outline: 2px solid var(--olive-vif); outline-offset: 1px; }
+
+/* ============================================================
+   PIED DE PAGE
+   ============================================================ */
+.site-footer { background: var(--foret); color: var(--menthe); padding-block: var(--sp-5) var(--sp-3); }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--sp-4); margin-bottom: var(--sp-4); }
+.site-footer .logo { color: var(--creme); }
+.site-footer .logo .pousse { color: var(--olive-vif); }
+.footer-grid p { max-width: 32ch; color: var(--sauge); margin-top: var(--sp-2); }
+.footer-col h4 { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sauge); margin-bottom: var(--sp-2); }
+.footer-col a { display: block; padding-block: 0.3rem; color: var(--menthe); transition: color 0.25s; }
+.footer-col a:hover { color: var(--creme); }
+.footer-bas { border-top: 1px solid rgba(255,255,255,0.14); padding-top: var(--sp-2); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; font-size: 0.82rem; color: var(--sauge); }
+
+/* ============================================================
+   PAGE RECETTE (détail)
+   ============================================================ */
+.recette-hero { padding-top: 8rem; padding-bottom: var(--sp-4); background: var(--creme); }
+.fil { font-size: 0.82rem; color: var(--encre-doux); margin-bottom: var(--sp-3); }
+.fil a:hover { color: var(--olive); }
+.recette-tete { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--sp-4); align-items: center; }
+.recette-tete .cat-tag { color: var(--olive); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.74rem; }
+.recette-tete h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); color: var(--foret); margin-block: var(--sp-2); }
+.recette-tete .chapo { font-size: 1.15rem; color: var(--encre-doux); max-width: 40ch; }
+.recette-visuel { aspect-ratio: 1; border-radius: 8px; overflow: hidden; position: relative; background: var(--creme-fonce); }
+.recette-visuel .illu { position: absolute; inset: 0; }
+
+.recette-stats { display: flex; flex-wrap: wrap; gap: var(--sp-4); padding-block: var(--sp-3); border-block: 1.5px solid var(--creme-fonce); margin-bottom: var(--sp-4); }
+.stat .s-lab { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--olive); }
+.stat .s-val { font-family: var(--serif); font-size: 1.7rem; color: var(--foret); }
+
+.recette-corps { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: var(--sp-5); align-items: start; }
+.ingredients { position: sticky; top: 6rem; }
+.ingredients h2, .etapes h2 { font-size: 1.9rem; color: var(--foret); margin-bottom: var(--sp-3); }
+.ingredients ul { display: grid; gap: 0.2rem; }
+.ingredients li { display: flex; gap: 0.8rem; padding: 0.7rem 0; border-bottom: 1px solid var(--creme-fonce); align-items: baseline; }
+.ingredients li .qte { font-family: var(--serif); color: var(--olive); min-width: 3.4rem; font-size: 1rem; }
+.etapes ol { counter-reset: et; display: grid; gap: var(--sp-3); }
+.etapes li { counter-increment: et; display: grid; grid-template-columns: auto 1fr; gap: var(--sp-2); align-items: start; }
+.etapes li::before {
+  content: counter(et, decimal-leading-zero);
+  font-family: var(--serif); font-style: italic; font-size: 1.4rem; color: var(--olive-vif);
+  line-height: 1; padding-top: 0.1rem;
+}
+.etapes li p { color: var(--encre-doux); }
+.astuce { margin-top: var(--sp-4); background: var(--menthe); border-radius: 6px; padding: var(--sp-3); }
+.astuce h4 { font-family: var(--sans); font-weight: 700; color: var(--foret); margin-bottom: 0.4rem; display: flex; gap: 0.5rem; align-items: center; }
+.astuce p { color: var(--foret-clair); font-size: 0.95rem; }
+
+/* ============================================================
+   RÉVÉLATIONS AU SCROLL
+   ============================================================ */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.reveal.vu { opacity: 1; transform: none; }
+.reveal.d1 { transition-delay: 0.08s; }
+.reveal.d2 { transition-delay: 0.16s; }
+.reveal.d3 { transition-delay: 0.24s; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .hero-grid, .une, .manifeste, .recette-tete, .recette-corps, .footer-grid { grid-template-columns: 1fr; }
+  .hero-visuel { max-width: 340px; margin-inline: auto; order: -1; }
+  .une:nth-child(even) .une-media { order: 0; }
+  .cats { grid-template-columns: 1fr; }
+  .ingredients { position: static; }
+  .footer-grid { gap: var(--sp-3); }
+  .nav { display: none; }
+  .nav.ouvert { display: flex; position: absolute; top: 100%; right: 0; left: 0; flex-direction: column; background: var(--creme); padding: var(--sp-3); gap: var(--sp-2); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+  .burger { display: flex; flex-direction: column; gap: 4px; background: none; border: none; cursor: pointer; padding: 6px; }
+  .burger span { width: 24px; height: 2px; background: var(--foret); display: block; transition: 0.3s; }
+}
+@media (max-width: 560px) {
+  .valeurs { grid-template-columns: 1fr; }
+  .section { padding-block: var(--sp-5); }
+}
+
+/* Accessibilité : respecte la préférence "moins d'animations" */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
